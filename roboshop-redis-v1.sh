@@ -58,4 +58,4 @@ ss -lntp | grep 6379
 redis-cli ping
 
 echo "$(timestamp) [INFO] Script Completed in $SECONDS"
-echo "$(timestamp) [INFO] ====Script Completed Execution===="
+echo "$(timestamp) [INFO] ====Script Completed Execution====" | tee -a $logs_file
