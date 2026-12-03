@@ -16,6 +16,10 @@ fi
 
  mkdir -p $logs_folder 
 
+ timestamp(){
+    date "+%F %T"
+ }
+
 
 
  validate(){
@@ -26,7 +30,7 @@ fi
         echo -e "${2}.....${G}success${N}" | tee -a $logs_file
     fi  
  }
-
+echo "$(timestamp) [INFO] ====Script Started execution===="
 cp mongo.repo /etc/yum.repos.d/mongo.repo &>> $logs_file
 validate $? "Copying mongo.repo"
 
@@ -49,4 +53,7 @@ systemctl status mongod &>> $logs_file
 validate $? "Status of mongod"
 
 ss -lntp | grep 27017 
+
+echo "$(timestamp) [INFO] Script Completed at $SECONDS"
+echo "$(timestamp) ===Script Completed Execution====="
 
