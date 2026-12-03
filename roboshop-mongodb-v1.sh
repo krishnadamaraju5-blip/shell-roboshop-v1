@@ -23,7 +23,7 @@ fi
         echo -e "${2}.....${R}failed${N}" | tee -a $logs_file
         exit 1
     else
-        echo "${2}.....${G}success${N}" | tee -a $logs_file
+        echo -e "${2}.....${G}success${N}" | tee -a $logs_file
     fi  
  }
 
@@ -33,10 +33,10 @@ validate $? "Copying mongo.repo"
 dnf install mongodb-org -y &>> $logs_file
 validate $? "Installing mongodb"
 
-systemctl enable mongodb &>> $logs_file
+systemctl enable mongod &>> $logs_file
 validate $? "Enabling Mongodb"
 
-systemctl start mongodb &>> $logs_file
+systemctl start mongod &>> $logs_file
 validate $? "Starting Mongodb"
 
 sed -i 's/127.0.0.1/0.0.0.0/' /etc/mongod.conf
@@ -49,3 +49,4 @@ systemctl status mongod &>> $logs_file
 validate $? "Status of mongod"
 
 ss -lntp | grep 27017 
+
