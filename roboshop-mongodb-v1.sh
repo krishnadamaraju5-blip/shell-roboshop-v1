@@ -40,7 +40,7 @@ systemctl start mongod &>> $logs_file
 validate $? "Starting Mongodb"
 
 sed -i 's/127.0.0.1/0.0.0.0/' /etc/mongod.conf
-validate $? "Made changes in /etc/mongod.conf
+validate $? "Made changes in /etc/mongod.conf"
 
 systemctl restart mongod &>> $logs_file
 validate $? "Restarting mongod service"
