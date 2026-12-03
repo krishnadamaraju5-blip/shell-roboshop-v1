@@ -27,7 +27,7 @@ fi
     fi  
  }
 
-cp mongo.repo /etc/yum.repos.d/mongo.repo&>> $logs_file
+cp mongo.repo /etc/yum.repos.d/mongo.repo &>> $logs_file
 validate $? "Copying mongo.repo"
 
 dnf install mongodb-org -y &>> $logs_file
@@ -48,4 +48,4 @@ validate $? "Restarting mongod service"
 systemctl status mongod &>> $logs_file
 validate $? "Status of mongod"
 
-ss 'lntp | grep 27017 
+ss -lntp | grep 27017 
