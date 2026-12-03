@@ -14,7 +14,7 @@ if [ $user_id -ne 0 ]; then
     exit 1
 fi
 
- mkdir -p $logs_folder &>> $logs_file
+ mkdir -p $logs_folder 
 
 
 
