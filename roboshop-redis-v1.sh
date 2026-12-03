@@ -16,15 +16,21 @@ fi
 
 mkdir -p $logs_folder
 
+timestamp(){
+    date "+%F %T"
+}
+
 validate(){
     if [ $1 -ne 0 ]; then
-    echo -e "${2}.....${R}failed${N}" | tee -a $logs_file
+    echo -e "$(timestamp) [ERROR] ${2}.....${R}failed${N}" | tee -a $logs_file
     exit 1
     else
-    echo -e "${2}.....${G}success${N}" | tee -a $logs_file
+    echo -e "$(timestamp) [INFO] ${2}.....${G}success${N}" | tee -a $logs_file
     fi
 
 }
+
+echo "$(timestamp) [INFO] ====Script Started execution =====" | tee -a $logs_file
 
 dnf module disable redis -y &>> $logs_file
 validate $? "Disabling redis"
@@ -46,7 +52,10 @@ validate $? "Starting redis service"
 systemctl status redis &>> $logs_file
 validate $? "Status of Redis"
 
+
 ss -lntp | grep 6379
 
 redis-cli ping
 
+echo "$(timestamp) [INFO] Script Completed in $SECONDS"
+echo "$(timestamp) [INFO] ====Script Completed Execution===="
