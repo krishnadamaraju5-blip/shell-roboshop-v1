@@ -22,9 +22,9 @@ timestamp(){
 
 validate(){
     if [ $1 -ne 0 ]; then
-    echo -e "$(timestamp) [ERROR] ${2}.....${R}failed${N}"
+    echo -e "$(timestamp) [ERROR] ${2}.....${R}failed${N}" | tee -a $logs_file
     exit 1
-    echo -e "$(timestamp) [INFO] ${2}....${G}success${N}"
+    echo -e "$(timestamp) [INFO] ${2}....${G}success${N}"  | tee -a $logs_file
     fi
 }
 
