@@ -24,14 +24,14 @@ validate(){
     echo -e "$(timestamp) [ERROR] ${2}........${R}failed${N}" | tee -a $logs_file
     exit 1
     else
-    echo "$(timestamp) [INFO] ${2}.......${G}success{N}" | tee -a $logs_file
+    echo -e "$(timestamp) [INFO] ${2}.......${G}success{N}" | tee -a $logs_file
     fi
 }
 mkdir -p $logs_folder
 
-dnf module disable nodejs -y
-dnf module enable nodejs:24 -y
-dnf install nodejs -y &>> $logs_file &>> $logs_file
+dnf module disable nodejs -y &>> $logs_file
+dnf module enable nodejs:24 -y &>> $logs_file
+dnf install nodejs -y &>> $logs_file 
 validate $? "Installing nodejs"
 
 id roboshop &>> $logs_file
@@ -68,5 +68,6 @@ validate $? "Starting and enabling user"
 systemctl restart user &>> $logs_file
 validate $? "Restarting user"
 
-echo "$(timestamp) [INFO] Script completed at $SECONDS"
+echo "$(timestamp) [INFO] Script completed at $SECONDS" 
 echo "$(timestamp) [INFO] ====Script Completed Execution=====" | tee -a $logs_file
+
