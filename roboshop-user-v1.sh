@@ -20,11 +20,11 @@ timestamp(){
 }
 
 validate(){
-    if [ $1-ne 0 ]; then
+    if [ $1 -ne 0 ]; then
     echo -e "$(timestamp) [ERROR] ${2}........${R}failed${N}" | tee -a $logs_file
     exit 1
     else
-    echo -e "$(timestamp) [INFO] ${2}.......${G}success{N}" | tee -a $logs_file
+    echo -e "$(timestamp) [INFO] ${2}.......${G}success${N}" | tee -a $logs_file
     fi
 }
 mkdir -p $logs_folder
@@ -55,7 +55,7 @@ cd /app
 unzip /tmp/user.zip &>> $logs_file
 validate $? "Unzipping the Code"
 
-sed -i "s/DOMAIN_NAME/$domain_name/g" "$scripts_dir/user.service" &>> $logs_file
+sed -i "s/DOMAIN_NAME/$domain_name/g" "$script_dir/user.service" &>> $logs_file
 
 
 cp "$script_dir/user.service" "/etc/systemd/system/user.service" &>> $logs_file
