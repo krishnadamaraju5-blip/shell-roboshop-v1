@@ -31,7 +31,7 @@ mkdir -p $logs_folder
 
 dnf module disable nodejs -y
 dnf module enable nodejs:24 -y
-dnf install nodejs -y &>> $logs_file
+dnf install nodejs -y &>> $logs_file &>> $logs_file
 validate $? "Installing nodejs"
 
 id roboshop &>> $logs_file
@@ -52,7 +52,7 @@ curl -L -o /tmp/user.zip https://raw.githubusercontent.com/daws-92s/roboshop-doc
 validate $? "Downloading the code"
 
 cd /app
-unzip /tmp/user.zip
+unzip /tmp/user.zip &>> $logs_file
 validate $? "Unzipping the Code"
 
 sed -i "s/DOMAIN_NAME/$domain_name/g" "$scripts_dir/user.service" &>> $logs_file
@@ -65,7 +65,7 @@ systemctl enable user  &>> $logs_file
 systemctl start user &>> $logs_file
 validate $? "Starting and enabling user"
 
-systemctl restart user
+systemctl restart user &>> $logs_file
 validate $? "Restarting user"
 
 echo "$(timestamp) [INFO] Script completed at $SECONDS"
