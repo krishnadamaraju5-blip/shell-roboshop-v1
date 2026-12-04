@@ -25,6 +25,7 @@ validate(){
     exit 1
     else
     echo "$(timestamp) [INFO] ${2}.......${G}success{N}" | tee -a $logs_file
+    fi
 }
 mkdir -p $logs_folder
 
