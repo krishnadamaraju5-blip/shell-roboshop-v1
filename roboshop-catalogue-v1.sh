@@ -67,7 +67,7 @@ validate $? "Unzipping the code"
 
 npm install &>> $logs_file
 
-sed -i "s/DOMAIN_NAME/$domain_name" "$script_dir/catalogue.service"
+sed -i "s/DOMAIN_NAME/$domain_name/g" "$script_dir/catalogue.service"
 
 cp "$script_dir/catalogue.service" "/etc/systemd/system/catalogue.service"
 
