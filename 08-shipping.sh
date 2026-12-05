@@ -71,3 +71,7 @@ validate $? "Installing mysql server client"
 
 sed -i "s/DOMAIN_NAME/$domain_name/g" "$script_dir/shipping.service"
 cp "$script_dir/shipping.service" "/etc/systemd/system/shipping.service"
+
+
+mysql -h mysql.$domain_name -uroot -pRoboShop@1 < /app/db/master-data.sql
+validate $? "Loading Data"
