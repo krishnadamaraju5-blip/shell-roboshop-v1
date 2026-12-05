@@ -4,7 +4,7 @@ user_id=$(id -u)
 logs_folder="/var/log/roboshop"
 logs_file="${logs_folder}/${0}.log"
 domain_name="daws92s.cloud"
-scripts_dir="$(dirname "$(realpath "$0")")"
+script_dir="$(dirname "$(realpath "$0")")"
 
 R="\e[31m"
 G="\e[32m"
@@ -62,7 +62,7 @@ validate $? "Unzipping the code"
 npm install &>> $logs_file
 validate $? "Installing dependencies"
 
-sed -i "s/DOMAIN_NAME/$domain_name" "$scrpit_dir/cart.service"
+sed -i "s/DOMAIN_NAME/$domain_name/g" "$scrpit_dir/cart.service"
 cp "$script_dir/cart.service" "/etc/systemd/system/cart.service"
 
 systemctl daemon-reload &>> $logs_file
