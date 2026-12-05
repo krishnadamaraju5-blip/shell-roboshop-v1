@@ -10,7 +10,7 @@ if [ $user_id -ne 0 ]; then
     exit 1
 fi
 
-mkdir -p $script_dir
+mkdir -p $logs_folder
 
 timestamp(){
     date "+%F %T"
