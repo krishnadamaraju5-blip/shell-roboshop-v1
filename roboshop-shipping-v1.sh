@@ -39,7 +39,7 @@ source /etc/profile.d/java.sh
 echo $JAVA_HOME
 validate $? "Setting JAVA_HOME for maven"
 
-id roboshop
+id roboshop &>> $logs_file
 if [ $? -ne 0 ]; then
 useradd --system --home /app --shell /sbin/nologin --comment "roboshop system user" roboshop &>> $logs_file
 validate $? "Creating System user"
@@ -69,5 +69,5 @@ validate $? "Moving shipping.jar file"
 dnf install mysql -y &>> $logs_file
 validate $? "Installing mysql server client"
 
-sed -i "/s/DOMAIN_NAME/$domain_name" "$script_dir/shipping.service"
+sed -i "/s/DOMAIN_NAME/$domain_name/g" "$script_dir/shipping.service"
 cp "$script_dir/shipping.service" "/etc/systemd/system/shipping.service"
