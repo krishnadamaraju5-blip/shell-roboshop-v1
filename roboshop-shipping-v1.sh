@@ -1,0 +1,73 @@
+#!/bin/bash
+user_id=$(id -u)
+logs_folder="/var/log/roboshop"
+logs_file="${logs_folder}/${0}.log"
+domain_name=daws92s.cloud
+script_dir="$(dirname "$(realpath "$0")")"
+
+if [ $user_id -ne 0 ]; then
+    echo "Please run the script with administrative priveleges"
+    exit 1
+fi
+
+mkdir -p $script_dir
+
+timestamp(){
+    date "+%F %T"
+}
+
+validate(){
+    if [ $1 -ne 0 ]; then
+    echo "$(timestamp) [ERROR] ${2}.....${R}failed${N}"
+    exit 1
+    else
+    echo "$(timestamp) [INFO] ${2}......${G}success${N}"
+    fi
+}
+
+dnf module enable maven:3.9 -y &>> $logs_file
+validate $? "Enabling maven"
+
+dnf install maven java-25-openjdk-devel -y &>> $logs_file
+validate $? "Installing maven"
+
+alternatives --set java "/usr/lib/jvm/java-25-openjdk/bin/java"
+validate $? "Setting java 25 as default java version"
+
+echo "export JAVA_HOME=$(dirname $(dirname $(readlink -f /usr/bin/java)))" > /etc/profile.d/java.sh
+source /etc/profile.d/java.sh
+echo $JAVA_HOME
+validate $? "Setting JAVA_HOME for maven"
+
+id roboshop
+if [ $? -ne 0 ]; then
+useradd --system --home /app --shell /sbin/nologin --comment "roboshop system user" roboshop &>> $logs_file
+validate $? "Creating System user"
+else
+echo "$(timestamp) [INFO] User already exists ${Y}SKIPPING${N}"
+fi
+
+rm -rf /app
+validate $? "Removing old Code"
+
+mkdir /app
+validate $? "Creating new directory"
+
+curl -L -o /tmp/shipping.zip https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/shipping-v4.zip &>> $logs_file
+validate $? "Downloading the code"
+
+cd /app
+unzip /tmp/shipping.zip &>> $logs_file
+validate $? "Unzipping the Code"
+
+mvn clean package &>> $logs_file
+validate $? "Installing dependencies"
+
+mv target/shipping.jar shipping.jar &>> $logs_file
+validate $? "Moving shipping.jar file"
+
+dnf install mysql -y &>> $logs_file
+validate $? "Installing mysql server client"
+
+sed -i "/s/DOMAIN_NAME/$domain_name" "$script_dir/shipping.service"
+cp "$script_dir/shipping.service" "/etc/systemd/system/shipping.service"
