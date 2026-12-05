@@ -69,5 +69,5 @@ validate $? "Moving shipping.jar file"
 dnf install mysql -y &>> $logs_file
 validate $? "Installing mysql server client"
 
-sed -i "/s/DOMAIN_NAME/$domain_name/g" "$script_dir/shipping.service"
+sed -i "s/DOMAIN_NAME/$domain_name/g" "$script_dir/shipping.service"
 cp "$script_dir/shipping.service" "/etc/systemd/system/shipping.service"
