@@ -66,6 +66,7 @@ unzip /tmp/catalogue.zip &>> $logs_file
 validate $? "Unzipping the code"
 
 npm install &>> $logs_file
+validate $? "Installing dependencies"
 
 sed -i "s/DOMAIN_NAME/$domain_name/g" "$script_dir/catalogue.service"
 
