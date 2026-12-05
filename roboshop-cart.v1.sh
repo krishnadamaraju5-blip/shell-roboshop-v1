@@ -62,7 +62,7 @@ validate $? "Unzipping the code"
 npm install &>> $logs_file
 validate $? "Installing dependencies"
 
-sed -i "s/DOMAIN_NAME/$domain_name/g" "$scrpit_dir/cart.service"
+sed -i "s/DOMAIN_NAME/$domain_name/g" "$script_dir/cart.service"
 cp "$script_dir/cart.service" "/etc/systemd/system/cart.service"
 
 systemctl daemon-reload &>> $logs_file
