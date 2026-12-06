@@ -29,6 +29,8 @@ validate(){
 }
 mkdir -p $logs_folder
 
+echo "$(timestamp) [INFO] =====Script Started Execution======" | tee -a $logs_file
+
 dnf module disable nodejs -y &>> $logs_file
 dnf module enable nodejs:24 -y &>> $logs_file
 dnf install nodejs -y &>> $logs_file 
@@ -39,7 +41,7 @@ if [ $? -ne 0 ]; then
     useradd --system --home /app --shell /sbin/nologin --comment "roboshop system user" roboshop &>> $logs_file
     validate $? "Creating Application user"
 else
-    echo -e "$(timestamp) [INFO] Application user already exist.....${Y}SKIPPING${N}"  &>> $logs_file
+    echo -e "$(timestamp) [INFO] Application user already exist.....${Y}SKIPPING${N}"  
 fi
 
 rm -rf /app &>> $logs_file
