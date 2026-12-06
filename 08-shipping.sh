@@ -10,7 +10,6 @@ if [ $user_id -ne 0 ]; then
     exit 1
 fi
 
-mkdir -p $logs_folder
 
 timestamp(){
     date "+%F %T"
@@ -24,6 +23,9 @@ validate(){
     echo "$(timestamp) [INFO] ${2}......${G}success${N}" | tee -a $logs_file
     fi
 }
+mkdir -p $logs_folder
+
+echo "$(timestamp) [INFO] ====Script Started Execution=====" | tee -a $logs_file
 
 dnf module enable maven:3.9 -y &>> $logs_file
 validate $? "Enabling maven"
@@ -44,7 +46,7 @@ if [ $? -ne 0 ]; then
 useradd --system --home /app --shell /sbin/nologin --comment "roboshop system user" roboshop &>> $logs_file
 validate $? "Creating System user"
 else
-echo "$(timestamp) [INFO] User already exists ${Y}SKIPPING${N}"
+echo "$(timestamp) [INFO] User already exists ${Y}SKIPPING${N}" | tee -a $logs_file
 fi
 
 rm -rf /app
@@ -72,6 +74,23 @@ validate $? "Installing mysql server client"
 sed -i "s/DOMAIN_NAME/$domain_name/g" "$script_dir/shipping.service"
 cp "$script_dir/shipping.service" "/etc/systemd/system/shipping.service"
 
+count=$(mysql -h mysql.$domain_name -uroot -pRoboShop@1 < /app/db/master-data.sql 2>>$logs_file)
+if [ -z "$count" ] || [ "$count" -eq 0 ]; then
+    mysql -h mysql.daws92s.cloud -uroot -pRoboShop@1 < /app/db/master-data.sql 
+    validate $? "Loading Master data"
+else
+    echo "$(timestamp) [INFO] Master already loaded ${Y}SKIPPING${N}"
+fi
 
-mysql -h mysql.$domain_name -uroot -pRoboShop@1 < /app/db/master-data.sql
-validate $? "Loading Data"
+mysql -h mysql.$domain_name -uroot -pRoboShop@1 < /app/db/app-user.sql
+validate $? "Creating App user"
+
+systemctl daemon-reload &>> $logs_file
+systemctl enable shipping &>> $logs_file
+systemctl start shipping &>> $logs_file
+validate $? "Restarting Shipping service"
+
+echo "$(timestamp) ====Scricpt Completed execution at $SECONDS"
+echo "$(timestamp) [INFO] ===Script Completed Execution====="  | tee -a $logs_file
+ 
+
