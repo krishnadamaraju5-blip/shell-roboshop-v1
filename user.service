@@ -10,6 +10,5 @@ ExecStart=/bin/node /app/server.js
 SyslogIdentifier=user
 Restart=on-failure
 RestartSec=5
-
 [Install]
 WantedBy=multi-user.target
