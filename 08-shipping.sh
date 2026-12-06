@@ -2,7 +2,7 @@
 user_id=$(id -u)
 logs_folder="/var/log/roboshop"
 logs_file="${logs_folder}/${0}.log"
-domain_name=daws92s.cloud
+domain_name="daws92s.cloud"
 script_dir="$(dirname "$(realpath "$0")")"
 
 if [ $user_id -ne 0 ]; then
