@@ -74,12 +74,12 @@ validate $? "Installing mysql server client"
 sed -i "s/DOMAIN_NAME/$domain_name/g" "$script_dir/shipping.service"
 cp "$script_dir/shipping.service" "/etc/systemd/system/shipping.service"
 
-count=$(mysql -h mysql.$domain_name -uroot -pRoboShop@1 < /app/db/master-data.sql 2>>$logs_file)
+count=$(mysql -h "mysql.$domain_name" -u root -pRoboShop@1 -N -B -e "SELECT COUNT(*) FROM cities.cities;" 2>> $logs_file )
 if [ -z "$count" ] || [ "$count" -eq 0 ]; then
-    mysql -h mysql.daws92s.cloud -uroot -pRoboShop@1 < /app/db/master-data.sql 
-    validate $? "Loading Master data"
+    mysql -h "mysql.$domain_name" -uroot -pRoboShop@1 < /app/db/master-data.sql 
+    validate $? "Loading shipping data"
 else
-    echo "$(timestamp) [INFO] Master already loaded ${Y}SKIPPING${N}"
+    echo "$(timestamp) [INFO] Master already loaded ${Y}SKIPPING${N}" | tee -a $logs_file
 fi
 
 mysql -h mysql.$domain_name -uroot -pRoboShop@1 < /app/db/app-user.sql
