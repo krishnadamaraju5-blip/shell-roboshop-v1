@@ -97,5 +97,5 @@ systemctl restart catalogue &>> $logs_file
 validate $? "Restarting Catalogue"
 
 echo "Script completed at $SECONDS" | tee -a  $logs_file 
-echo "$(timestamp) [INFO] ====Script Completed execution====="  $logs_file
+echo "$(timestamp) [INFO] ====Script Completed execution====="  | tee -a $logs_file
 
