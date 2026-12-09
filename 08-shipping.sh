@@ -4,6 +4,10 @@ logs_folder="/var/log/roboshop"
 logs_file="${logs_folder}/${0}.log"
 domain_name="daws92s.cloud"
 script_dir="$(dirname "$(realpath "$0")")"
+R="\e[31m"
+G="\e[32m"
+Y="\e[33m"
+N="\e[0m"
 
 if [ $user_id -ne 0 ]; then
     echo "Please run the script with administrative priveleges"
